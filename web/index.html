@@ -1,90 +1,138 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10152f">
+  <meta name="theme-color" content="#101827">
   <title>TON Exchange</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
-    :root { color-scheme: dark; --bg:#0b1024; --panel:#151d3d; --muted:#aab4d4; --accent:#7187ff; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; padding:24px 16px; color:#fff; font-family:Arial,sans-serif;
-      background:radial-gradient(circle at 15% 0%,#263a83 0,transparent 38%),linear-gradient(145deg,#090e20,#151b3a); }
-    main { width:min(100%,480px); margin:0 auto; }
-    .brand { text-align:center; margin:14px 0 24px; }
-    .brand h1 { margin:0 0 8px; font-size:29px; letter-spacing:.3px; }
-    .brand p { margin:0; color:var(--muted); font-size:14px; }
-    .card { background:rgba(21,29,61,.96); border:1px solid rgba(160,177,255,.16); border-radius:22px; padding:20px; box-shadow:0 18px 50px #0005; }
-    .fee { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-bottom:16px; }
-    .fee strong { color:#a8f0cf; }
-    .widget-slot { min-height:250px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
-    .notice { margin-top:16px; color:var(--muted); font-size:12px; line-height:1.5; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:14px; }
-    .feature { text-align:center; padding:12px 7px; border-radius:14px; background:#ffffff0b; color:#dbe2ff; font-size:11px; }
-    .feature b { display:block; color:#fff; font-size:13px; margin-bottom:4px; }
-    footer { text-align:center; margin:20px 0 0; color:#8792b8; font-size:11px; }
-    a { color:#b8c5ff; }
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: #101827;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .header p {
+      margin: 0;
+      color: #9caec5;
+      font-size: 14px;
+    }
+
+    .widget-card {
+      padding: 12px;
+      background: #182438;
+      border: 1px solid #293b54;
+      border-radius: 20px;
+      min-height: 420px;
+    }
+
+    #ston-widget {
+      width: 100%;
+      min-height: 400px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      color: #8293aa;
+      font-size: 12px;
+      line-height: 1.6;
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <header class="brand">
-    <h1>TON Exchange</h1>
-    <p>Обменивайте токены в сети TON</p>
-  </header>
+  <main class="container">
+    <header class="header">
+      <h1>TON Exchange</h1>
+      <p>Быстрый и удобный обмен токенов</p>
+    </header>
 
-  <section class="card">
-    <div class="fee"><span>Реферальная комиссия</span><strong>0,1%*</strong></div>
-    <div id="ston-widget" class="widget-slot">Загрузка обменника…</div>
-    <div class="notice">Подключайте только свой кошелёк через TON Connect. Перед подтверждением транзакции проверяйте токены, сеть, курс и итоговую сумму.</div>
-  </section>
+    <section class="widget-card">
+      <div id="ston-widget">
+        <p style="text-align:center;color:#9caec5">
+          Загружаем обменник...
+        </p>
+      </div>
+    </section>
 
-  <section class="features">
-    <div class="feature"><b>0,1%</b>Настройка комиссии*</div>
-    <div class="feature"><b>TON</b>Сеть</div>
-    <div class="feature"><b>Wallet</b>Ключи у вас</div>
-  </section>
+    <footer class="footer">
+      Комиссия обменника — 0,1% при поддержке маршрутом.
+      <br>
+      Обмен осуществляется через STON.fi.
+    </footer>
+  </main>
 
-  <footer>*Фактическая комиссия зависит от маршрута и правил STON.fi. Это не гарантированная ставка для каждой сделки.</footer>
-</main>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://widget.ston.fi/v0/index.js"></script>
 
-<script>
-  const REFERRER_ADDRESS = "UQAc0XiLASECXxVBPKI8u65alEy3V1q2ACk9sl-1vfX1QN0W";
-  const MANIFEST_URL = new URL("tonconnect-manifest.json", window.location.href).href;
+  <script>
+    (function () {
+      const REFERRER_ADDRESS =
+        "UQAc0XiLASECXxVBPKI8u65alEy3V1q2ACk9sl-1vfX1QN0W";
 
-  // STON.fi widget configuration. Verify current widget API and referral terms before launch.
-  window.STON_WIDGET = {
-    tonconnect: {
-      type: "standalone",
-      options: { manifestUrl: MANIFEST_URL }
-    },
-    widget: {
-      defaultBidAsset: "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
-      referrerAddress: REFERRER_ADDRESS,
-      referrerFeeBps: 10
-    }
-  };
+      const MANIFEST_URL =
+        "https://tonexchange.github.io/111/tonconnect-manifest.json";
 
-  (function loadStonWidget() {
-    const script = document.createElement("script");
-    script.src = "https://widget.ston.fi/v0/index.js";
-    script.async = true;
-    script.onload = function () {
       const slot = document.getElementById("ston-widget");
-      slot.textContent = "Виджет загружен. Если обменник не появился, проверьте актуальную инструкцию STON.fi для подключения виджета.";
-      // Widget bootstrapping API may evolve; consult STON.fi's current integration docs.
-    };
-    script.onerror = function () {
-      document.getElementById("ston-widget").textContent = "Не удалось загрузить виджет STON.fi. Проверьте подключение к интернету и доступность сервиса.";
-    };
-    document.head.appendChild(script);
-  })();
 
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
-  }
-</script>
+      try {
+        if (!window.OmnistonWidget) {
+          throw new Error("STON.fi widget не загрузился");
+        }
+
+        const widget = new window.OmnistonWidget({
+          tonconnect: {
+            type: "standalone",
+            options: {
+              manifestUrl: MANIFEST_URL
+            }
+          },
+          widget: {
+            defaultBidAsset:
+              "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+            referrerAddress: REFERRER_ADDRESS,
+            referrerFeeBps: 10
+          }
+        });
+
+        widget.mount(slot);
+
+        if (window.Telegram && window.Telegram.WebApp) {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        }
+      } catch (error) {
+        console.error(error);
+        slot.textContent =
+          "Не удалось загрузить обменник. Обновите страницу.";
+      }
+    })();
+  </script>
 </body>
 </html>
