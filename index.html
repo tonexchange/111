@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -17,7 +16,7 @@
       min-height: 100vh;
       padding: 24px 16px;
       background: #101827;
-      color: #ffffff;
+      color: #fff;
       font-family: Arial, sans-serif;
     }
 
@@ -123,14 +122,15 @@
 
         widget.mount(slot);
 
-        if (window.Telegram && window.Telegram.WebApp) {
-          window.Telegram.WebApp.ready();
-          window.Telegram.WebApp.expand();
-        }
       } catch (error) {
         console.error(error);
         slot.textContent =
           "Не удалось загрузить обменник. Обновите страницу.";
+      }
+
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
       }
     })();
   </script>
