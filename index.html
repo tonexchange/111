@@ -49,22 +49,46 @@
   <footer>*Фактическая комиссия зависит от маршрута и правил STON.fi. Это не гарантированная ставка для каждой сделки.</footer>
 </main>
 
-<script>
-  const REFERRER_ADDRESS = "UQAc0XiLASECXxVBPKI8u65alEy3V1q2ACk9sl-1vfX1QN0W";
-  const MANIFEST_URL = new URL("tonconnect-manifest.json", window.location.href).href;
 
-  // STON.fi widget configuration. Verify current widget API and referral terms before launch.
-  window.STON_WIDGET = {
-    tonconnect: {
-      type: "standalone",
-      options: { manifestUrl: MANIFEST_URL }
-    },
-    widget: {
-      defaultBidAsset: "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
-      referrerAddress: REFERRER_ADDRESS,
-      referrerFeeBps: 10
-    }
-  };
+<script src="https://widget.ston.fi/v0/index.js"></script>
+<script>
+  const REFERRER_ADDRESS =
+    "UQAc0XiLASECXxVBPKI8u65alEy3V1q2ACk9sl-1vfX1QN0W";
+
+  const MANIFEST_URL =
+    "https://aleksplay649-cell.github.io/111/tonconnect-manifest.json";
+
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+  }
+
+  const container = document.querySelector("#ston-widget");
+
+  try {
+    const widget = new window.OmnistonWidget({
+      tonconnect: {
+        type: "standalone",
+        options: {
+          manifestUrl: MANIFEST_URL
+        }
+      },
+      widget: {
+        defaultBidAsset:
+          "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+        referrerAddress: REFERRER_ADDRESS,
+        referrerFeeBps: 10
+      }
+    });
+
+    widget.mount(container);
+  } catch (error) {
+    console.error("STON.fi widget error:", error);
+    container.textContent =
+      "Не удалось загрузить обменник. Попробуйте обновить страницу.";
+  }
+</script>
+
 
   (function loadStonWidget() {
     const script = document.createElement("script");
